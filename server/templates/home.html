@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero p-4 p-md-5 mb-4 shadow-soft">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge rounded-pill mb-3">Smarter Healthcare Ops</span>
+      <h1 class="display-5 fw-bold">Manage Appointments, Care & Workflows in One Place</h1>
+      <p class="lead text-muted mt-2">Role-based access for Admins, Doctors, and Patients. Book visits, track treatments, and keep records tidy — built with Flask, Bootstrap, and SQLite.</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="/register" class="btn btn-primary btn-lg"><i class="bi bi-person-plus me-1"></i>Get Started</a>
+        <a href="/login" class="btn btn-outline-primary btn-lg"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+      </div>
+      <div class="d-flex gap-4 mt-4 text-muted">
+        <div><i class="bi bi-shield-check me-1"></i>Programmatic DB</div>
+        <div><i class="bi bi-lightning-charge me-1"></i>Fast & Simple</div>
+        <div><i class="bi bi-lock me-1"></i>Role-based access</div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-illustration d-flex align-items-center justify-content-center shadow-soft">
+        <div class="text-center p-4">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="card stat-card">
+                <div class="card-body text-center py-4">
+                  <div class="h3 mb-0">{{ stats.doctors }}</div>
+                  <small class="text-muted">Doctors</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card stat-card">
+                <div class="card-body text-center py-4">
+                  <div class="h3 mb-0">{{ stats.patients }}</div>
+                  <small class="text-muted">Patients</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card stat-card">
+                <div class="card-body text-center py-4">
+                  <div class="h4 mb-0">{{ stats.appointments }}</div>
+                  <small class="text-muted">Appointments</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card stat-card">
+                <div class="card-body text-center py-4">
+                  <div class="h4 mb-0">{{ stats.departments }}</div>
+                  <small class="text-muted">Departments</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+<!-- Features -->
+<section class="mb-5">
+  <h2 class="section-title mb-3">Everything you need to run smoothly</h2>
+  <div class="row g-3">
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 card-hover shadow-soft">
+        <div class="card-body">
+          <div class="feature-icon icon-blue mb-2"><i class="bi bi-calendar3"></i></div>
+          <h6 class="fw-semibold mb-1">Appointments</h6>
+          <p class="small text-muted mb-0">Book, reschedule, cancel with conflict checks per doctor/time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 card-hover shadow-soft">
+        <div class="card-body">
+          <div class="feature-icon icon-purple mb-2"><i class="bi bi-clipboard2-pulse"></i></div>
+          <h6 class="fw-semibold mb-1">Treatments</h6>
+          <p class="small text-muted mb-0">Doctors record diagnosis & prescription; patients view securely.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 card-hover shadow-soft">
+        <div class="card-body">
+          <div class="feature-icon icon-green mb-2"><i class="bi bi-people"></i></div>
+          <h6 class="fw-semibold mb-1">Role-based</h6>
+          <p class="small text-muted mb-0">Admin controls, doctor workspace, patient portal — all separate.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 card-hover shadow-soft">
+        <div class="card-body">
+          <div class="feature-icon icon-orange mb-2"><i class="bi bi-hdd-network"></i></div>
+          <h6 class="fw-semibold mb-1">Programmatic DB</h6>
+          <p class="small text-muted mb-0">SQLite schema & seeding created fully via code — no manual steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="mb-5">
+  <h2 class="section-title mb-3">How it works</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-soft"><div class="card-body">
+        <h6 class="fw-semibold"><i class="bi bi-person-plus me-1"></i> Register & Login</h6>
+        <p class="small text-muted mb-0">Create a patient account, or login as doctor/admin.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-soft"><div class="card-body">
+        <h6 class="fw-semibold"><i class="bi bi-search-heart me-1"></i> Find a Doctor</h6>
+        <p class="small text-muted mb-0">Search by specialization and department, then pick a slot.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-soft"><div class="card-body">
+        <h6 class="fw-semibold"><i class="bi bi-clipboard2-check me-1"></i> Get Treatment</h6>
+        <p class="small text-muted mb-0">Visit, receive care, and access diagnosis & prescription online.</p>
+      </div></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band p-4 p-md-5 text-white text-center mb-2 shadow-soft">
+  <h4 class="fw-semibold mb-2">Ready to try it locally?</h4>
+  <p class="mb-3">Spin up the demo, explore the flows, and customize for your needs.</p>
+  <a href="/register" class="btn btn-light btn-lg"><i class="bi bi-play-circle me-1"></i>Start Now</a>
+</section>
+
+<div class="text-center mt-3 footer-note">Data shown on this page uses simple demo counts.</div>
+
+{% endblock %}

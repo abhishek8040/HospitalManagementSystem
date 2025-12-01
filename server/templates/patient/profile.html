@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>My Profile</h4>
+<form method="post" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Name</label><input name="name" value="{{ user.name }}" class="form-control"></div>
+  <div class="col-md-6"><label class="form-label">Phone</label><input name="phone" value="{{ user.phone }}" class="form-control"></div>
+  <div class="col-12"><label class="form-label">Address</label><input name="address" value="{{ patient.address }}" class="form-control"></div>
+  <div class="col-12"><button class="btn btn-primary">Save</button></div>
+</form>
+<hr class="my-4" />
+<h5 class="fw-semibold mb-3">Treatment History</h5>
+<div class="list-group">
+  {% set completed = user.patient.appointments | selectattr('status','equalto','Completed') | list %}
+  {% for a in completed %}
+    <div class="list-group-item">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ a.date }} • {{ a.doctor.user.name }}</strong><br>
+          {% if a.treatment %}
+            <small class="text-muted">Diagnosis:</small> {{ a.treatment.diagnosis }}<br>
+            <small class="text-muted">Prescription:</small> {{ a.treatment.prescription }}
+          {% else %}
+            <em class="text-muted">No treatment recorded</em>
+          {% endif %}
+        </div>
+        <a href="/patient/appointments/{{ a.id }}" class="btn btn-outline-secondary btn-sm">Details</a>
+      </div>
+    </div>
+  {% endfor %}
+  {% if completed|length == 0 %}
+    <div class="text-muted">No completed appointments yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

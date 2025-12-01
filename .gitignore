@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Virtualenv
+.venv/
+
+# SQLite runtime DB (created programmatically)
+instance/
+
+# VS Code
+.vscode/
+
+# Logs and caches
+*.log
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Git
+.git/

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<ul class="list-group mb-3">
+  <li class="list-group-item">Doctors: {{ stats.doctors }}</li>
+  <li class="list-group-item">Patients: {{ stats.patients }}</li>
+  <li class="list-group-item">Appointments: {{ stats.appointments }}</li>
+</ul>
+<h5>Upcoming Appointments</h5>
+<table class="table">
+  <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for a in upcoming %}
+    <tr><td>{{ a.patient.user.name }}</td><td>{{ a.doctor.user.name }}</td><td>{{ a.date }}</td><td>{{ a.time }}</td><td>{{ a.status }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<a href="/admin/doctors" class="btn btn-secondary">Manage Doctors</a>
+<a href="/admin/patients" class="btn btn-secondary">View Patients</a>
+<a href="/admin/appointments" class="btn btn-secondary">All Appointments</a>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Find Your Doctor</h4>
+<form method="get" class="row g-2 mb-4">
+  <div class="col"><input name="specialization" class="form-control" placeholder="Specialization (e.g., Cardiology)"></div>
+  <div class="col">
+    <select name="department_id" class="form-select">
+      <option value="">All Departments</option>
+      {% for dep in departments %}
+      <option value="{{ dep.id }}">{{ dep.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-primary">Search</button></div>
+  <div class="col-auto"><a href="?" class="btn btn-outline-secondary">Reset</a></div>
+  <div class="col-12 text-muted">Tip: You can also filter by availability when booking.</div>
+  <input type="hidden" name="__keep" value="1">
+  
+  {% set _ = departments %}
+</form>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+  {% for d in doctors %}
+  <div class="col">
+    <div class="card h-100">
+      <img src="{{ d.photo_url or '/static/placeholder-doctor.svg' }}" class="card-img-top doctor-photo" alt="Photo of {{ d.user.name }}" onerror="this.onerror=null;this.src='/static/placeholder-doctor.svg'">
+      <div class="card-body">
+        <h5 class="card-title">{{ d.user.name }}</h5>
+        <p class="text-muted mb-1">{{ d.specialization }}{% if d.department %} • {{ d.department.name }}{% endif %}</p>
+        <p class="mb-1">Age: {{ d.age or '-' }} • Experience: {{ d.experience_years or 0 }} yrs</p>
+        <p class="small">{{ d.bio or '—' }}</p>
+        <a href="/patient/book?doctor_id={{ d.id }}" class="btn btn-sm btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

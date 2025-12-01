@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Doctor placeholder">
+  <rect width="400" height="260" fill="#dee2e6"/>
+  <circle cx="200" cy="110" r="60" fill="#adb5bd"/>
+  <rect x="120" y="190" width="160" height="40" rx="8" fill="#adb5bd"/>
+  <text x="200" y="115" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#f8f9fa">Dr</text>
+  <text x="200" y="215" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#f8f9fa">Photo Unavailable</text>
+</svg>

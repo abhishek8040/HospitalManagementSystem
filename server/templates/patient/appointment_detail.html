@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Appointment Detail</h4>
+<div class="card mb-3">
+  <div class="card-body">
+    <h6 class="fw-semibold mb-1">Doctor: {{ appointment.doctor.user.name }}</h6>
+    <p class="small text-muted mb-2">Date: {{ appointment.date }} • Time: {{ appointment.time }} • Status: {{ appointment.status }}</p>
+    {% if appointment.treatment %}
+      <div class="mb-2"><strong>Diagnosis:</strong><br>{{ appointment.treatment.diagnosis }}</div>
+      <div class="mb-2"><strong>Prescription:</strong><br>{{ appointment.treatment.prescription }}</div>
+      {% if appointment.treatment.notes %}
+      <div class="mb-2"><strong>Notes:</strong><br>{{ appointment.treatment.notes }}</div>
+      {% endif %}
+    {% else %}
+      <p class="text-muted">Treatment has not been recorded yet.</p>
+    {% endif %}
+    <a href="/patient/dashboard" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+</div>
+{% endblock %}

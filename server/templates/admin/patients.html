@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Patients</h4>
+<form method="get" class="mb-3">
+  <input name="q" class="form-control" placeholder="Search by name, email, phone">
+</form>
+<table class="table">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th></tr></thead>
+  <tbody>
+  {% for p in patients %}
+    <tr><td>{{ p.user.name }}</td><td>{{ p.user.email }}</td><td>{{ p.user.phone }}</td><td>{{ p.address or '' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

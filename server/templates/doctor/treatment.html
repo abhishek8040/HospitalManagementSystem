@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Treatment for Appointment #{{ appointment.id }}</h4>
+<form method="post" class="row g-3">
+  <div class="col-12">
+    <label class="form-label">Diagnosis</label>
+    <textarea name="diagnosis" class="form-control">{{ appointment.treatment.diagnosis if appointment.treatment }}</textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Prescription</label>
+    <textarea name="prescription" class="form-control">{{ appointment.treatment.prescription if appointment.treatment }}</textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control">{{ appointment.treatment.notes if appointment.treatment }}</textarea>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

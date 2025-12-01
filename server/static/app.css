@@ -1,0 +1,33 @@
+:root{
+  --brand-1:#0d6efd; --brand-2:#6610f2; --ink:#1f2937; --muted:#6b7280;
+}
+.hero{
+  background: radial-gradient(1200px 600px at -10% -20%, rgba(13,110,253,.2), transparent),
+              radial-gradient(1000px 500px at 110% 0%, rgba(102,16,242,.18), transparent),
+              linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+  border-radius: 1.25rem;
+}
+.hero .badge{
+  background: linear-gradient(90deg,var(--brand-1),var(--brand-2));
+}
+.hero-illustration{
+  position: relative; height: 100%; min-height: 260px; border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(13,110,253,.08), rgba(102,16,242,.08));
+}
+.hero-illustration:after{
+  content:""; position:absolute; inset:0; background:
+   radial-gradient(120px 120px at 20% 30%, rgba(13,110,253,.15), transparent),
+   radial-gradient(140px 140px at 80% 70%, rgba(102,16,242,.15), transparent),
+   radial-gradient(90px 90px at 60% 20%, rgba(13,110,253,.10), transparent);
+  border-radius: 1rem;
+}
+.stat-card{border:0; background:#fff; box-shadow:0 0.5rem 1rem rgba(0,0,0,.06);} 
+.feature-icon{width:44px;height:44px; display:inline-grid; place-items:center; border-radius:.6rem; color:#fff;}
+.icon-blue{background:#0d6efd;} .icon-purple{background:#6f42c1;} .icon-green{background:#198754;} .icon-orange{background:#fd7e14;}
+.section-title{font-weight:700; letter-spacing:.2px;}
+.shadow-soft{box-shadow:0 .5rem 1rem rgba(0,0,0,.06)}
+.cta-band{background: linear-gradient(90deg,var(--brand-1),var(--brand-2)); border-radius:1rem;}
+.footer-note{font-size:.85rem; color:#6c757d}
+.card-hover{transition: box-shadow .2s, transform .2s;} 
+.card-hover:hover{box-shadow:0 0.75rem 1.5rem rgba(0,0,0,.15); transform: translateY(-3px);} 
+.doctor-photo{height:200px; object-fit:cover; background:#e9ecef;}
